@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Total Pendapatan</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+      background-size: 300% 300%;
+      animation: gradientMove 12s ease infinite;
+      color: #fff;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .neon {
+      background: linear-gradient(90deg, #00ffcc, #7f5cff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+
+  <div class="text-center mb-5">
+    <h1 class="neon">💰 Total Pendapatan</h1>
+    <p class="opacity-75">Ringkasan pendapatan rental PlayStation</p>
+  </div>
+
+  <!-- TOTAL -->
+  <div class="glass p-4 mb-4 text-center shadow-lg">
+    <h5>Total Pendapatan Keseluruhan</h5>
+    <h2 class="neon mt-3">
+      Rp <%= new Intl.NumberFormat('id-ID').format(total) %>
+    </h2>
+  </div>
+
+  <!-- PER TIPE PS -->
+  <div class="glass p-4 shadow-lg">
+    <h5 class="mb-3">Pendapatan per Tipe PlayStation</h5>
+
+    <table class="table table-bordered text-center align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Tipe PS</th>
+          <th>Total Pendapatan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% perPs.forEach(p => { %>
+          <tr>
+            <td><%= p.tipe_ps %></td>
+            <td>
+              Rp <%= new Intl.NumberFormat('id-ID').format(p.total) %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <div class="text-end">
+      <a href="/" class="btn btn-secondary mt-3">⬅ Kembali</a>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

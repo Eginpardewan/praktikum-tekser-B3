@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Rental</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+      background-size: 300% 300%;
+      animation: bgMove 10s ease infinite;
+      color: #fff;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .neon {
+      background: linear-gradient(90deg, #00ffcc, #7f5cff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+
+    .btn-glow {
+      background: linear-gradient(90deg, #00ffcc, #7f5cff);
+      border: none;
+      color: #000;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height:100vh">
+  <div class="glass p-5 shadow-lg" style="max-width:600px; width:100%">
+
+    <h3 class="text-center neon mb-4">✏️ Edit Data Rental</h3>
+
+    <form method="POST" action="/edit/<%= rental.id %>">
+
+      <!-- Nama -->
+      <div class="mb-3">
+        <label class="form-label">Nama Pelanggan</label>
+        <input type="text"
+               name="nama_pelanggan"
+               value="<%= rental.nama_pelanggan %>"
+               class="form-control"
+               required>
+      </div>
+
+      <!-- Tipe PS -->
+      <div class="mb-3">
+        <label class="form-label">Tipe PlayStation</label>
+        <select name="id_ps" id="id_ps" class="form-select" required onchange="hitungHarga()">
+          <option value="1" <%= rental.id_ps == 1 ? 'selected' : '' %>>PS3</option>
+          <option value="2" <%= rental.id_ps == 2 ? 'selected' : '' %>>PS4</option>
+          <option value="3" <%= rental.id_ps == 3 ? 'selected' : '' %>>PS5</option>
+        </select>
+      </div>
+
+      <!-- Durasi -->
+      <div class="mb-3">
+        <label class="form-label">Durasi (Jam)</label>
+        <input type="number"
+               id="durasi_jam"
+               name="durasi_jam"
+               value="<%= rental.durasi_jam %>"
+               class="form-control"
+               min="1"
+               required
+               oninput="hitungHarga()">
+      </div>
+
+      <!-- Harga -->
+      <div class="mb-4">
+        <label class="form-label">Harga</label>
+        <input type="number"
+               id="harga"
+               name="harga"
+               value="<%= rental.harga %>"
+               class="form-control"
+               readonly>
+      </div>
+
+      <!-- Button -->
+      <div class="d-flex justify-content-between">
+        <a href="/" class="btn btn-secondary">Kembali</a>
+        <button type="submit" class="btn btn-glow px-4">
+          Update Data
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<script>
+  function hitungHarga() {
+    const idPs = document.getElementById('id_ps').value;
+    const durasi = document.getElementById('durasi_jam').value;
+
+    let hargaPerJam = 0;
+
+    if (idPs == 1) hargaPerJam = 5000;
+    else if (idPs == 2) hargaPerJam = 10000;
+    else if (idPs == 3) hargaPerJam = 15000;
+
+    document.getElementById('harga').value = durasi * hargaPerJam;
+  }
+
+  // Hitung otomatis saat halaman dibuka
+  window.onload = hitungHarga;
+</script>
+
+</body>
+</html>
