@@ -3,9 +3,10 @@ USE rental_ps;
 
 
 CREATE TABLE playstation (
-id_ps INT AUTO_INCREMENT PRIMARY KEY,
-tipe_ps VARCHAR(50),
-status VARCHAR(20)
+  id_ps INT AUTO_INCREMENT PRIMARY KEY,
+  tipe_ps VARCHAR(50),
+  harga_per_jam INT,
+  status VARCHAR(20)
 );
 
 
@@ -21,6 +22,6 @@ FOREIGN KEY (id_ps) REFERENCES playstation(id_ps)
 
 
 INSERT INTO playstation (tipe_ps, status) VALUES
-('PS3', 'Tersedia'),
-('PS4', 'Tersedia'),
-('PS5', 'Tersedia');
+(1, 'PS3', 5000),
+(2, 'PS4', 10000),
+(3, 'PS5', 15000);

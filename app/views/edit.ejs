@@ -78,15 +78,17 @@
 
       <!-- Durasi -->
       <div class="mb-3">
-        <label class="form-label">Durasi (Jam)</label>
-        <input type="number"
-               id="durasi_jam"
-               name="durasi_jam"
-               value="<%= rental.durasi_jam %>"
-               class="form-control"
-               min="1"
-               required
-               oninput="hitungHarga()">
+        <label class="form-label">Durasi (Menit)</label>
+<input type="number"
+       id="durasi_menit"
+       name="durasi_jam"
+       value="<%= rental.durasi_jam %>"
+       class="form-control"
+       min="1"
+       placeholder="Contoh: 30"
+       required
+       oninput="hitungHarga()">
+
       </div>
 
       <!-- Harga -->
@@ -116,7 +118,7 @@
 <script>
   function hitungHarga() {
     const idPs = document.getElementById('id_ps').value;
-    const durasi = document.getElementById('durasi_jam').value;
+    const menit = document.getElementById('durasi_menit').value;
 
     let hargaPerJam = 0;
 
@@ -124,10 +126,13 @@
     else if (idPs == 2) hargaPerJam = 10000;
     else if (idPs == 3) hargaPerJam = 15000;
 
-    document.getElementById('harga').value = durasi * hargaPerJam;
+    if (menit) {
+      const hargaPerMenit = hargaPerJam / 60;
+      document.getElementById('harga').value =
+        Math.round(hargaPerMenit * menit);
+    }
   }
 
-  // Hitung otomatis saat halaman dibuka
   window.onload = hitungHarga;
 </script>
 

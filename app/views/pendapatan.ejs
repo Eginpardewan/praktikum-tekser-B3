@@ -59,31 +59,47 @@
 
   <!-- PER TIPE PS -->
   <div class="glass p-4 shadow-lg">
-    <h5 class="mb-3">Pendapatan per Tipe PlayStation</h5>
+    <h5 class="mb-3">📋 Detail Pendapatan Rental</h5>
 
-    <table class="table table-bordered text-center align-middle">
-      <thead class="table-dark">
+<div class="table-responsive">
+  <table class="table table-bordered table-hover align-middle text-center">
+    <thead class="table-dark">
+      <tr>
+        <th>No</th>
+        <th>Nama Pelanggan</th>
+        <th>Tipe PS</th>
+        <th>Durasi</th>
+        <th>Total Pendapatan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (detail.length === 0) { %>
         <tr>
-          <th>Tipe PS</th>
-          <th>Total Pendapatan</th>
+          <td colspan="5" class="opacity-75">
+            Belum ada data pendapatan
+          </td>
         </tr>
-      </thead>
-      <tbody>
-        <% perPs.forEach(p => { %>
+      <% } else { %>
+        <% detail.forEach((d, i) => { %>
           <tr>
-            <td><%= p.tipe_ps %></td>
+            <td><%= i + 1 %></td>
+            <td class="text-start"><%= d.nama_pelanggan %></td>
             <td>
-              Rp <%= new Intl.NumberFormat('id-ID').format(p.total) %>
+              <span class="badge bg-info text-dark">
+                <%= d.tipe_ps %>
+              </span>
+            </td>
+            <td><%= d.durasi_jam %> Menit</td>
+            <td>
+              Rp <%= new Intl.NumberFormat('id-ID').format(d.harga) %>
             </td>
           </tr>
         <% }) %>
-      </tbody>
-    </table>
+      <% } %>
+    </tbody>
+  </table>
+</div>
 
-    <div class="text-end">
-      <a href="/" class="btn btn-secondary mt-3">⬅ Kembali</a>
-    </div>
-  </div>
 
 </div>
 

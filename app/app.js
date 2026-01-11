@@ -32,23 +32,35 @@ app.use(express.static('public'));
    READ DATA
 ======================= */
 app.get('/', (req, res) => {
-  const query = `
+  const rentalQuery = `
     SELECT rentals.id,
-           nama_pelanggan,
+           rentals.nama_pelanggan,
            playstation.tipe_ps,
-           durasi_jam,
-           harga
+           rentals.durasi_jam,
+           rentals.harga
     FROM rentals
     JOIN playstation ON rentals.id_ps = playstation.id_ps
   `;
 
-  db.query(query, (err, result) => {
-    if (err) {
-      return res.send('Error mengambil data');
-    }
-    res.render('index', { data: result });
+  const psQuery = `
+    SELECT id_ps, tipe_ps
+    FROM playstation
+  `;
+
+  db.query(psQuery, (err, psResult) => {
+    if (err) return res.send('Gagal ambil PS');
+
+    db.query(rentalQuery, (err, rentalResult) => {
+      if (err) return res.send('Gagal ambil rental');
+
+      res.render('index', {
+        data: rentalResult,
+        playstations: psResult
+      });
+    });
   });
 });
+
 
 /* =======================
    CREATE DATA
@@ -164,29 +176,25 @@ app.get('/pendapatan', (req, res) => {
     FROM rentals
   `;
 
-  const perPsQuery = `
-    SELECT playstation.tipe_ps,
-           SUM(rentals.harga) AS total
+  const detailQuery = `
+    SELECT rentals.nama_pelanggan,
+           playstation.tipe_ps,
+           rentals.durasi_jam,
+           rentals.harga
     FROM rentals
     JOIN playstation ON rentals.id_ps = playstation.id_ps
-    GROUP BY playstation.tipe_ps
+    ORDER BY rentals.created_at DESC
   `;
 
   db.query(totalQuery, (err, totalResult) => {
-    if (err) {
-      console.error(err);
-      return res.send('Gagal mengambil total pendapatan');
-    }
+    if (err) return res.send('Gagal mengambil total pendapatan');
 
-    db.query(perPsQuery, (err, psResult) => {
-      if (err) {
-        console.error(err);
-        return res.send('Gagal mengambil pendapatan per PS');
-      }
+    db.query(detailQuery, (err, detailResult) => {
+      if (err) return res.send('Gagal mengambil detail pendapatan');
 
       res.render('pendapatan', {
         total: totalResult[0].total_pendapatan || 0,
-        perPs: psResult
+        detail: detailResult
       });
     });
   });

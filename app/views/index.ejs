@@ -69,11 +69,13 @@
     }
 
     .badge-ps {
-      background: rgba(255,255,255,0.2);
-      padding: 6px 12px;
-      border-radius: 12px;
-      color: #fff;
-    }
+  background: rgba(0, 0, 0, 0.4);
+  padding: 6px 12px;
+  border-radius: 12px;
+  color: #00ffcc;
+  font-weight: 600;
+}
+
   </style>
 </head>
 
@@ -95,82 +97,63 @@
     </p>
   </div>
 
- <!-- =========================
-     FORM TAMBAH DATA RENTAL
-========================= -->
 <div class="glass p-4 mb-5 shadow-lg">
-
   <h5 class="mb-3 fw-semibold">➕ Tambah Data Rental</h5>
 
-  <form method="POST" action="/add" class="row g-3" id="rentalForm">
+  <form method="POST" action="/add" class="row g-3">
 
     <!-- NAMA PELANGGAN -->
     <div class="col-md-6">
       <label class="form-label">Nama Pelanggan</label>
-      <input
-        type="text"
-        name="nama_pelanggan"
-        class="form-control"
-        required
-      >
+      <input type="text" name="nama_pelanggan" class="form-control" required>
     </div>
 
-    <!-- DROPDOWN TIPE PS -->
+    <!-- DROPDOWN PLAYSTATION (DINAMIS) -->
     <div class="col-md-3">
       <label class="form-label">Tipe PlayStation</label>
-
-      <select
-        name="id_ps"
-        id="tipePs"
-        class="form-select"
-        required
-      >
+      <select name="id_ps" id="tipePs" class="form-select" required>
         <option value="">-- Pilih PlayStation --</option>
 
-        <!--
-          value  = id_ps (FOREIGN KEY)
-          data-harga = harga per jam
-        -->
-        <option value="1" data-harga="5000">PS3</option>
-        <option value="2" data-harga="10000">PS4</option>
-        <option value="3" data-harga="15000">PS5</option>
+        <% playstations.forEach(ps => { %>
+          <option
+            value="<%= ps.id_ps %>"
+            data-harga="<%= ps.tipe_ps === 'PS3' ? 5000 :
+                          ps.tipe_ps === 'PS4' ? 10000 :
+                          ps.tipe_ps === 'PS5' ? 15000 : 0 %>">
+            <%= ps.tipe_ps %>
+          </option>
+        <% }) %>
       </select>
     </div>
 
     <!-- DURASI -->
     <div class="col-md-3">
-      <label class="form-label">Durasi (Jam)</label>
-      <input
-        type="number"
-        name="durasi_jam"
-        id="durasiJam"
-        class="form-control"
-        min="1"
-        required
-      >
+      <label class="form-label">Durasi (Menit)</label>
+<input
+  type="number"
+  name="durasi_jam"
+  id="durasiMenit"
+  class="form-control"
+  min="1"
+  placeholder="Contoh: 30"
+  required
+>
     </div>
 
-    <!-- HARGA OTOMATIS -->
+    <!-- HARGA -->
     <div class="col-md-3">
       <label class="form-label">Harga Total</label>
-      <input
-        type="number"
-        name="harga"
-        id="harga"
-        class="form-control"
-        readonly
-      >
+      <input type="number" name="harga" id="harga" class="form-control" readonly>
     </div>
 
     <!-- BUTTON -->
     <div class="col-12 text-end">
-      <button type="submit" class="btn btn-glow px-4">
-        Simpan Data
-      </button>
+      <button type="submit" class="btn btn-glow px-4">Simpan Data</button>
     </div>
 
   </form>
 </div>
+
 
   <!-- TABLE -->
   <div class="glass p-4 shadow-lg">
@@ -203,7 +186,7 @@
                 <td>
                   <span class="badge-ps"><%= d.tipe_ps %></span>
                 </td>
-                <td><%= d.durasi_jam %> Jam</td>
+                <td><%= d.durasi_jam %> Menit</td>
                 <td>
                   Rp <%= new Intl.NumberFormat('id-ID').format(d.harga) %>
                 </td>
@@ -231,23 +214,24 @@
 ========================= -->
 <script>
   const tipePs = document.getElementById('tipePs');
-  const durasiJam = document.getElementById('durasiJam');
+  const durasiMenit = document.getElementById('durasiMenit');
   const hargaInput = document.getElementById('harga');
 
   function hitungHarga() {
     const selectedOption = tipePs.options[tipePs.selectedIndex];
     const hargaPerJam = selectedOption.getAttribute('data-harga');
-    const durasi = durasiJam.value;
+    const menit = durasiMenit.value;
 
-    if (hargaPerJam && durasi) {
-      hargaInput.value = hargaPerJam * durasi;
+    if (hargaPerJam && menit) {
+      const hargaPerMenit = hargaPerJam / 60;
+      hargaInput.value = Math.round(hargaPerMenit * menit);
     } else {
       hargaInput.value = '';
     }
   }
 
   tipePs.addEventListener('change', hitungHarga);
-  durasiJam.addEventListener('input', hitungHarga);
+  durasiMenit.addEventListener('input', hitungHarga);
 </script>
 
 </body>
